@@ -8,9 +8,9 @@ A one-line entry for the make.fun bounty "Your Game Character's One-Line Yelp Re
 
 ## Entry
 
-> ★★☆☆☆ Walked me into the same spike trap eleven times, blamed the controller, then rage-quit - respawn service was instant, player was not.
+> ★★☆☆☆ Hoarded 47 healing potions 'for later,' then sent me to fight the final boss at 3 HP with a wooden spoon — would not be controlled again.
 
-139 characters (limit: 199), exactly one line.
+143 characters (limit: 199), exactly one line.
 
 ## Run
 
