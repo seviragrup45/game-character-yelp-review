@@ -9,8 +9,8 @@ import os
 import sys
 
 ENTRY = (
-    "★★☆☆☆ Walked me into the same spike trap eleven times, blamed the "
-    "controller, then rage-quit - respawn service was instant, player was not."
+    "★★☆☆☆ Hoarded 47 healing potions 'for later,' then sent me to fight "
+    "the final boss at 3 HP with a wooden spoon — would not be controlled again."
 )
 
 MAX_CHARS = 199
@@ -25,6 +25,9 @@ def validate(entry: str) -> None:
         raise ValueError(
             f"entry is {len(entry)} characters; maximum is {MAX_CHARS}"
         )
+    stars = entry.split(" ", 1)[0]
+    if len(stars) != 5 or any(ch not in "★☆" for ch in stars):
+        raise ValueError("entry must open with a five-star rating")
 
 
 def main() -> int:
