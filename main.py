@@ -1,46 +1,29 @@
-"""Your Game Character's One-Line Yelp Review of How You Play.
-
-Writes a single one-line Yelp-style review, as told by a video game
-character rating the player who controls them, to OUTPUT_PATH
-(default: /output/entry.txt).
-"""
+#!/usr/bin/env python3
+"""Write a one-line Yelp review from a game character rating the player."""
 
 import os
-import sys
+from pathlib import Path
 
-ENTRY = (
-    "★★☆☆☆ Hoarded 47 healing potions 'for later,' then sent me to fight "
-    "the final boss at 3 HP with a wooden spoon — would not be controlled again."
-)
-
-MAX_CHARS = 199
+ENTRY = "★★★★☆ Player revived me 12 times and still apologized to every barrel he broke; loyal, chaotic, would get ambushed with again."
 
 
-def validate(entry: str) -> None:
-    if not entry:
-        raise ValueError("entry must not be empty")
+def validate(entry: str) -> str:
+    """Return the trimmed entry after checking the competition constraints."""
+    entry = entry.strip()
+    if not 1 <= len(entry) <= 199:
+        raise ValueError("Entry must contain between 1 and 199 characters.")
     if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be exactly one line")
-    if len(entry) > MAX_CHARS:
-        raise ValueError(
-            f"entry is {len(entry)} characters; maximum is {MAX_CHARS}"
-        )
-    stars = entry.split(" ", 1)[0]
-    if len(stars) != 5 or any(ch not in "★☆" for ch in stars):
-        raise ValueError("entry must open with a five-star rating")
+        raise ValueError("Entry must be exactly one line.")
+    if "★" not in entry:
+        raise ValueError("Entry must include a star rating.")
+    return entry
 
 
-def main() -> int:
-    validate(ENTRY)
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
-    parent = os.path.dirname(os.path.abspath(output_path))
-    os.makedirs(parent, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
-    print(ENTRY)
-    print(f"({len(ENTRY)} characters, written to {output_path})")
-    return 0
+def main() -> None:
+    output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(validate(ENTRY) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
